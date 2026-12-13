@@ -234,9 +234,9 @@ $('more').addEventListener('click', () => {
 });
 $('yes').addEventListener('click', async () => {
   $('werr').textContent = '';
-  buildWishes(lsGet('ss-list-' + cur.toLowerCase()) || []);
+  buildWishes(CSV ? [] : (lsGet('ss-list-' + cur.toLowerCase()) || []));
   show(3);
-  if (!(lsGet('ss-list-' + cur.toLowerCase()) || []).length) {
+  if (CSV) {
     const l = (await loadLists())[cur.toLowerCase()];
     if (l && l.length && !$('s3').classList.contains('hidden')) buildWishes(l);
   }
@@ -259,7 +259,7 @@ async function openGift(){
   $('theirs').innerHTML = `<p class="none">Cargando la lista…</p>`;
   show(4);
   const lists = await loadLists();
-  const l = lists[v[2].toLowerCase()] || lsGet('ss-list-' + v[2].toLowerCase());
+  const l = CSV ? lists[v[2].toLowerCase()] : lsGet('ss-list-' + v[2].toLowerCase());
   const t = $('theirs'); t.textContent = '';
   const h = document.createElement('h3'); h.textContent = `${v[2]} quisiera:`; t.appendChild(h);
   if (l && l.length) {
