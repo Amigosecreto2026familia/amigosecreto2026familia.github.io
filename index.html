@@ -93,10 +93,9 @@ button:disabled{opacity:.5;cursor:default}
 
   <section id="s3" class="hidden">
     <h2>Tu lista de deseos</h2>
-    <p class="lead" style="font-size:19px">Escribe mínimo 3 cosas que te gustaría recibir (hasta €50 / Q500).</p>
     <form class="card" id="wf" novalidate>
       <div id="wl"></div>
-      <button type="button" class="add" id="more">+ Agregar otra idea</button>
+      <button type="button" class="add hidden" id="more">+ Agregar otra idea</button>
     </form>
     <p class="err" id="werr" role="alert"></p>
     <button class="yes" id="save">Guardar y ver a quién me tocó 🎁</button>
@@ -237,7 +236,7 @@ $('yes').addEventListener('click', async () => {
 });
 $('save').addEventListener('click', async () => {
   const items = [...$('wl').querySelectorAll('input')].map(i => i.value.trim()).filter(Boolean);
-  if (items.length < 2) { $('werr').textContent = `Te falta${items.length === 1 ? '' : 'n'} ${2 - items.length} idea${items.length === 1 ? '' : 's'} 🙂`; return; }
+  if (items.length < 2) { $('werr').textContent = 'Te falta escribir tu lista de deseos 🙂'; return; }
   $('save').disabled = true;
   await saveList(cur, items);
   $('save').disabled = false;
