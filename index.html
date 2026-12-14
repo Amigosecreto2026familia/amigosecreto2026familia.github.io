@@ -212,7 +212,7 @@ $('names').addEventListener('click', e => {
 });
 
 function wishRow(i, val){
-  return `<div class="wish"><span>${i+1}</span><input maxlength="120" aria-label="Idea ${i+1}" placeholder="${['Ej. una bufanda','Ej. un libro','Ej. chocolates'][i] || 'Otra idea'}"></div>`;
+  return `<div class="wish"><span>${i+1}</span><input maxlength="120" aria-label="Idea ${i+1}" placeholder=""></div>`;
 }
 function buildWishes(items){
   const n = Math.max(3, items.length);
