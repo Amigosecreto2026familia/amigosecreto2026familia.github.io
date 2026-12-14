@@ -237,7 +237,7 @@ $('yes').addEventListener('click', async () => {
 });
 $('save').addEventListener('click', async () => {
   const items = [...$('wl').querySelectorAll('input')].map(i => i.value.trim()).filter(Boolean);
-  if (items.length < 3) { $('werr').textContent = `Te falta${items.length === 2 ? '' : 'n'} ${3 - items.length} idea${items.length === 2 ? '' : 's'} 🙂`; return; }
+  if (items.length < 2) { $('werr').textContent = `Te falta${items.length === 1 ? '' : 'n'} ${2 - items.length} idea${items.length === 1 ? '' : 's'} 🙂`; return; }
   $('save').disabled = true;
   await saveList(cur, items);
   $('save').disabled = false;
